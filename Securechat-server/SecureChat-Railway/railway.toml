@@ -1,0 +1,11 @@
+[build]
+builder = "dockerfile"
+dockerfilePath = "Dockerfile"
+
+[deploy]
+startCommand = "java -jar SecureChatMultiDevice.jar --server"
+healthcheckPath = ""          # TCP server — no HTTP health check needed
+restartPolicyType = "always"
+
+[[volumes]]
+mountPath = "/data"           # persistent storage for chat data (users, messages, keys)
